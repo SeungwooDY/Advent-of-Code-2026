@@ -1,6 +1,15 @@
 def get_robot_distance(file_name):
     ct = 0
     MOD = 6
+    order = {
+        "r": 0,
+        "v": 1,
+        "b": 2,
+        "g": 3,
+        "y": 4,
+        "o": 5
+    }
+
     mapping = {
         "r": 0,
         "o": 1,
@@ -12,26 +21,17 @@ def get_robot_distance(file_name):
 
     with open(file_name, "r") as f:
         s = f.read().strip()
-        max_dist_s = sorted(s, key=lambda x: (mapping.get(x, 99)))
 
-        print(max_dist_s)
+        max_dist_s = sorted(s, key=lambda x: (order.get(x, 99)))
 
         prev = "r"
         for c in max_dist_s:
             if c == prev:
                 ct += 6
             else:
-                if mapping[c] > mapping[prev]:
-                    ct += mapping[c] - mapping[prev]
-                else:
-                    ct += mapping[c] + (5 - mapping[prev]) + 1
+                ct += (mapping[c] - mapping[prev]) % MOD 
                 prev = c
 
     return ct
 
 print(get_robot_distance("input.txt"))
-
-
-
-# loop through all rs first, then all os, then ys, etc..
-# when switching between instructions, always choose the one +5 away
